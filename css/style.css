@@ -179,3 +179,4 @@ td.s { font-size: 13px; color: var(--text); }
   h1 { font-size: 40px; }
   .actions button { font-size: 13px; padding: 0 8px; }
   }
+.member .p { display: none; }
