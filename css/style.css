@@ -145,3 +145,37 @@ td.s { font-size: 13px; color: var(--text); }
   .actions { grid-template-columns: 1fr 1fr; }
   .actions button { font-size: 13px; padding: 0 8px; }
 }
+/* ===== Perbaikan tampilan HP ===== */
+.stamp { min-width: 0; }
+.grid {
+  grid-template-columns: repeat(5, 74px);
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px 6px;
+  margin: 20px -6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.grid::-webkit-scrollbar { display: none; }
+.grid .stamp { scroll-snap-align: start; }
+.grid .sep { display: none; }
+@media (max-width: 520px) {
+  .view { padding: 0 16px 40px; }
+  .bar-dark { margin: 0 -16px 20px; padding: 0 16px; }
+  .card { padding: 20px 14px 18px; border-radius: 22px; }
+  .card-brand { font-size: 26px; }
+  .card-brand .ico-play { width: 26px; height: 26px; }
+  .card-sub { font-size: 10px; margin: 4px 0 6px; }
+  .card-tag { font-size: 12px; }
+  .card-badge { width: 48px; height: 48px; }
+  .card-badge .ico-play { width: 22px; height: 22px; }
+  .stamp { border-width: 2px; font-size: 13px; }
+  .stamp.reward { font-size: 11px; transform: scale(1.05); }
+  .owner { font-size: 16px; max-width: 62%; }
+  .count b { font-size: 20px; }
+  .count small { font-size: 8px; letter-spacing: .12em; }
+  .owner-label { font-size: 8px; letter-spacing: .15em; }
+  h1 { font-size: 40px; }
+  .actions button { font-size: 13px; padding: 0 8px; }
+  }
