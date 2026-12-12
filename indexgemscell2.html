@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GemsCell - Kartu Stampel Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-lines"></div>
+
+  <!-- ===== HALAMAN PELANGGAN ===== -->
+  <main id="view-home" class="view">
+    <header class="topbar">
+      <a href="#/" class="logo"><svg class="ico-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>GemsCell</span></a>
+      <a href="#/kasir" class="btn-link"><svg viewBox="0 0 24 24" class="ico"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Kasir</a>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Kartu Stampel Digital</p>
+      <h1>Setiap pembelian,<br><em>satu stamp.</em></h1>
+      <p class="lead">Masukkan nomor HP kamu untuk melihat kartu stamp. Stamp ke-5 dapat Free Top Up 5k, stamp ke-10 dapat Free Top Up 10k.</p>
+
+      <form id="check-form" autocomplete="off">
+        <label for="phone-input">Nomor HP / WhatsApp</label>
+        <div class="row">
+          <input id="phone-input" type="tel" inputmode="numeric" placeholder="08xxxxxxxxxx" required>
+          <button class="btn-gold" type="submit"><svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Cek</button>
+        </div>
+      </form>
+      <button id="open-register" class="btn-text" type="button"><svg viewBox="0 0 24 24" class="ico"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>Belum punya kartu? Daftar member</button>
+    </section>
+
+    <section id="home-card"></section>
+    <p id="home-msg" class="msg">Cek nomor HP kamu untuk menampilkan stamp.</p>
+    <p class="wa">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M21 12a9 9 0 01-13.4 7.8L3 21l1.3-4.4A9 9 0 1121 12z"/></svg>
+      WhatsApp kasir: <a id="wa-link" href="#"></a>
+    </p>
+  </main>
+
+  <!-- ===== LOGIN KASIR ===== -->
+  <main id="view-login" class="view hidden">
+    <header class="topbar">
+      <a href="#/" class="logo"><svg class="ico-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>GemsCell</span></a>
+      <a href="#/" class="btn-link">Kembali</a>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">Panel Kasir</p>
+      <h1>Masuk <em>kasir.</em></h1>
+      <form id="login-form" autocomplete="off">
+        <label for="pw-input">Password</label>
+        <div class="row">
+          <input id="pw-input" type="password" placeholder="Masukkan password" required>
+          <button class="btn-gold" type="submit">Masuk</button>
+        </div>
+        <p id="login-err" class="err hidden">Password salah.</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== PANEL KASIR ===== -->
+  <main id="view-cashier" class="view hidden">
+    <header class="topbar bar-dark">
+      <a href="#/kasir" class="logo"><svg class="ico-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>GemsCell</span><small class="eyebrow">Panel Kasir</small></a>
+      <button id="logout" class="btn-link" type="button"><svg viewBox="0 0 24 24" class="ico"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button>
+    </header>
+
+    <input id="search" class="search" type="search" placeholder="Cari nama atau nomor HP">
+    <p id="member-count" class="eyebrow tiny"></p>
+    <div id="member-list" class="member-list"></div>
+
+    <section id="cashier-card"></section>
+
+    <div id="actions" class="actions hidden">
+      <button id="btn-add" class="btn-gold" type="button">+ Tambah Stamp</button>
+      <button id="btn-del" class="btn-ghost" type="button">&minus; Hapus Stamp</button>
+      <button id="btn-5k" class="btn-ghost" type="button"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 010-5c3 0 4 5 4 5s1-5 4-5a2.5 2.5 0 010 5"/></svg>5k Diambil</button>
+      <button id="btn-10k" class="btn-ghost" type="button"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 010-5c3 0 4 5 4 5s1-5 4-5a2.5 2.5 0 010 5"/></svg>Bonus 10k Diambil</button>
+      <button id="btn-clear-hist" class="btn-ghost btn-danger" type="button"><svg viewBox="0 0 24 24" class="ico"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5M12 7v5l3 2"/></svg>Hapus Riwayat</button>
+      <button id="btn-del-member" class="btn-ghost btn-danger" type="button"><svg viewBox="0 0 24 24" class="ico"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg>Hapus Pelanggan</button>
+    </div>
+
+    <section id="history" class="panel hidden">
+      <div class="panel-head">
+        <h3 id="history-title">Riwayat</h3>
+        <select id="history-filter">
+          <option value="all">Semua</option>
+          <option value="stamp">Stamp</option>
+          <option value="bonus">Bonus</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr><th>Waktu</th><th>Aksi</th><th>Stamp</th></tr></thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- ===== MODAL DAFTAR ===== -->
+  <div id="modal" class="modal hidden">
+    <form id="register-form" class="modal-box" autocomplete="off">
+      <h3>Daftar Member</h3>
+      <label for="reg-name">Nama</label>
+      <input id="reg-name" type="text" placeholder="Nama lengkap" required>
+      <label for="reg-phone">Nomor HP / WhatsApp</label>
+      <input id="reg-phone" type="tel" inputmode="numeric" placeholder="08xxxxxxxxxx" required>
+      <p id="reg-err" class="err hidden"></p>
+      <div class="row end">
+        <button id="reg-cancel" class="btn-ghost" type="button">Batal</button>
+        <button class="btn-gold" type="submit">Daftar</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
